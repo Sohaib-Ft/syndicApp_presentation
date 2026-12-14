@@ -98,14 +98,29 @@ export function Conclusion() {
           )}
 
           <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-navy-soft">
-            <span className="inline-flex items-center gap-2 glass-surface rounded-xl px-4 py-2">
+            <a
+              href={`mailto:${conclusion.contact.email}`}
+              className="inline-flex items-center gap-2 glass-surface rounded-xl px-4 py-2 hover:text-white hover:border-amberBrand-400/50 transition-colors"
+            >
               <Mail className="w-4 h-4 text-amberBrand-400" />
               <span>{conclusion.contact.email}</span>
-            </span>
-            <span className="inline-flex items-center gap-2 glass-surface rounded-xl px-4 py-2">
-              <Globe className="w-4 h-4 text-amberBrand-400" />
-              <span>{conclusion.contact.website}</span>
-            </span>
+            </a>
+            {conclusion.contact.website.startsWith('http') ? (
+              <a
+                href={conclusion.contact.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 glass-surface rounded-xl px-4 py-2 hover:text-white hover:border-amberBrand-400/50 transition-colors"
+              >
+                <Globe className="w-4 h-4 text-amberBrand-400" />
+                <span>{conclusion.contact.website}</span>
+              </a>
+            ) : (
+              <span className="inline-flex items-center gap-2 glass-surface rounded-xl px-4 py-2">
+                <Globe className="w-4 h-4 text-amberBrand-400" />
+                <span>{conclusion.contact.website}</span>
+              </span>
+            )}
           </div>
 
           <p className="text-xs text-navy-muted mt-2">

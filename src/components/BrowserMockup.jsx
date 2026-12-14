@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BarChart3,
@@ -130,28 +130,28 @@ function FallbackScreenPreview({ screen }) {
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <MessageSquareWarning className="w-5 h-5 text-amberBrand-600" />
-          <p className="text-sm font-bold">Complaints & Maintenance (Demo preview)</p>
+          <p className="text-sm font-bold">Charges & Expenses (Demo preview)</p>
         </div>
       </div>
       <div className="space-y-2">
         {[
-          { title: 'Elevator light repair', state: 'In progress' },
-          { title: 'Water pump inspection', state: 'Resolved' },
-          { title: 'Garage gate remote', state: 'Open' },
-        ].map((ticket) => (
+          { title: 'Cleaning (Ménage)', state: '-100 DH' },
+          { title: 'Water & Electricity', state: '-250 DH' },
+          { title: 'Elevator maintenance', state: '-300 DH' },
+        ].map((item) => (
           <div
-            key={ticket.title}
+            key={item.title}
             className="flex items-center justify-between rounded-xl bg-white border border-surface-border px-3.5 py-2.5 text-xs"
           >
-            <span className="font-medium">{ticket.title}</span>
-            <span className="px-2 py-0.5 rounded-full bg-navy-800/10 text-navy-800 font-semibold">
-              {ticket.state}
+            <span className="font-medium">{item.title}</span>
+            <span className="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-semibold">
+              {item.state}
             </span>
           </div>
         ))}
       </div>
       <p className="text-[11px] text-ink-secondary mt-3">
-        Drop your real screenshot at public/assets/screens/complaints.png
+        Drop your real screenshot at public/assets/screens/charges.png
       </p>
     </div>
   );
@@ -163,18 +163,32 @@ function FallbackScreenPreview({ screen }) {
  */
 export function BrowserMockup({ screens, appUrlDisplay }) {
   const reducedMotion = useReducedMotion();
+  const containerRef = useRef(null);
   const [activeIdx, setActiveIdx] = useState(0);
+  const [isInView, setIsInView] = useState(false);
   const [paused, setPaused] = useState(false);
   const [failedImages, setFailedImages] = useState({});
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
 
   useEffect(() => {
-    if (paused || reducedMotion) return undefined;
+    const node = containerRef.current;
+    if (!node) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.25 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isInView || paused || reducedMotion) return undefined;
     const timer = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % screens.length);
     }, 4500);
     return () => clearInterval(timer);
-  }, [paused, reducedMotion, screens.length]);
+  }, [isInView, paused, reducedMotion, screens.length]);
 
   const handleMouseMove = (e) => {
     if (reducedMotion) return;
@@ -194,6 +208,7 @@ export function BrowserMockup({ screens, appUrlDisplay }) {
 
   return (
     <div
+      ref={containerRef}
       className="perspective-[1200px]"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => {
@@ -265,7 +280,7 @@ export function BrowserMockup({ screens, appUrlDisplay }) {
                   onError={() =>
                     setFailedImages((prev) => ({ ...prev, [currentScreen.id]: true }))
                   }
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-contain bg-navy-950"
                 />
               ) : (
                 <FallbackScreenPreview screen={currentScreen} />

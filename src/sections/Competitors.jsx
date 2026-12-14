@@ -14,7 +14,11 @@ function CellBadge({ cell }) {
         <span className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
           <Check className="w-4 h-4 stroke-[2.5]" />
         </span>
-        {cell.note && <span className="text-[11px] text-ink-secondary">{cell.note}</span>}
+        {cell.note && (
+          <span className="text-[11px] leading-tight text-ink-secondary max-w-[150px]">
+            {cell.note}
+          </span>
+        )}
       </div>
     );
   }
@@ -25,7 +29,11 @@ function CellBadge({ cell }) {
         <span className="w-7 h-7 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center">
           <X className="w-4 h-4 stroke-[2.5]" />
         </span>
-        {cell.note && <span className="text-[11px] text-ink-secondary">{cell.note}</span>}
+        {cell.note && (
+          <span className="text-[11px] leading-tight text-ink-secondary max-w-[150px]">
+            {cell.note}
+          </span>
+        )}
       </div>
     );
   }
@@ -33,10 +41,14 @@ function CellBadge({ cell }) {
   if (cell.value === 'partial') {
     return (
       <div className="inline-flex flex-col items-center gap-1">
-        <span className="w-7 h-7 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+        <span className="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center">
           <Minus className="w-4 h-4 stroke-[2.5]" />
         </span>
-        {cell.note && <span className="text-[11px] text-ink-secondary">{cell.note}</span>}
+        {cell.note && (
+          <span className="text-[11px] leading-tight text-ink-secondary max-w-[155px]">
+            {cell.note}
+          </span>
+        )}
       </div>
     );
   }
@@ -48,7 +60,11 @@ function CellBadge({ cell }) {
           <Clock className="w-3 h-3" />
           Planned
         </span>
-        {cell.note && <span className="text-[11px] text-ink-secondary">{cell.note}</span>}
+        {cell.note && (
+          <span className="text-[11px] leading-tight text-ink-secondary max-w-[150px]">
+            {cell.note}
+          </span>
+        )}
       </div>
     );
   }
@@ -57,7 +73,7 @@ function CellBadge({ cell }) {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 px-2.5 py-0.5 text-[11px] font-medium">
         <HelpCircle className="w-3 h-3 text-slate-500" />
-        To verify
+        {cell.label || 'To verify'}
       </span>
     );
   }

@@ -7,17 +7,17 @@ export const BRAND_NAME = 'SyndicApp';
 export const SLOGAN = 'Simplify. Digitalize. Manage.';
 
 export const FOUNDER_INFO = {
-  name: 'Sohaib Fettah',
-  role: 'Full Stack Developer & Solo Founder',
-  school: 'OFPPT ISGI Casablanca',
+  name: 'Sohaib Fettah and Yassine Rhamady',
+  role: 'Full Stack Developers',
+  school: 'EMSI Moulay Youssef',
   presentationContext: 'English class project - December 2026',
 };
 
 export const LINKS = {
-  demoUrl: '[INSERT DEMO LINK]',
-  appUrlDisplay: 'https://[INSERT-APP-URL].vercel.app',
-  email: '[INSERT EMAIL]',
-  website: '[INSERT LINK]',
+  demoUrl: 'https://syndic-app-alpha.vercel.app/',
+  appUrlDisplay: 'https://syndic-app-alpha.vercel.app',
+  email: 'SyndicApp@gmail.com',
+  website: 'https://syndic-app-alpha.vercel.app/',
 };
 
 /**

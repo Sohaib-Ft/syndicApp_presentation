@@ -8,7 +8,7 @@ export const SPEAKER_NOTES = {
   hero: {
     slideNumber: 1,
     title: 'Introduction',
-    script: `Good morning everyone. My name is Sohaib Fettah, and I am a full stack developer student at OFPPT ISGI Casablanca. Today I want to present my startup project, ${BRAND_NAME}. Our slogan is "Simplify, Digitalize, Manage." It is a modern web platform designed to help residential buildings in Morocco manage their daily syndic work easily. Instead of using paper and messy messages, everything moves into one clear online space.`,
+    script: `Good morning everyone. My name is Sohaib Fettah, and with me is Yassine Rhamady. We are full stack developer students at EMSI Moulay Youssef. Today we want to present our startup project, ${BRAND_NAME}. Our slogan is "Simplify, Digitalize, Manage." It is a modern web platform designed to help residential buildings in Morocco manage their daily syndic work easily. Instead of using paper and messy messages, everything moves into one clear online space.`,
   },
   'problem-solution': {
     slideNumber: 2,
@@ -23,7 +23,7 @@ export const SPEAKER_NOTES = {
   swot: {
     slideNumber: 4,
     title: 'SWOT Analysis',
-    script: `Now let us look honestly at our SWOT analysis. Our main strengths are a local Moroccan focus, a modern tech stack, and a simple interface. However, we also have clear weaknesses: the brand is new, I am currently a solo founder, we have no paying customers yet, and online payment is not finished. On the outside, growing digitalization creates big opportunities, while slow user adoption and payment trust remain real threats.`,
+    script: `Now let us look honestly at our SWOT analysis. Our main strengths are a local Moroccan focus, a modern tech stack, and a simple interface. However, we also have clear weaknesses: the brand is new, we are a small founding team, we have no paying customers yet, and online payment is not finished. On the outside, growing digitalization creates big opportunities, while slow user adoption and payment trust remain real threats.`,
   },
   'marketing-mix': {
     slideNumber: 5,
@@ -33,12 +33,12 @@ export const SPEAKER_NOTES = {
   competitors: {
     slideNumber: 6,
     title: 'Competitors',
-    script: `When we look at the market, we face two types of competition. Direct competitors are other syndic software tools, which I am verifying carefully before launch. Indirect competitors are everyday habits like Excel, WhatsApp, paper notebooks, and traditional syndic offices. Excel and WhatsApp are free, but they waste time and hide data. Our goal is to stand out by staying local, simple, and truly all-in-one.`,
+    script: `When we look at the market, we face two types of competition. As a direct Moroccan competitor, Syndic 212 offers local management from six dirhams per lot per month, with manual receipt upload instead of direct online checkout. Indirect competitors include Excel, WhatsApp, and traditional syndic offices. Excel and WhatsApp are free, but they waste time and hide data. Our goal is to stand out by staying local, simple, and truly all-in-one.`,
   },
   prototype: {
     slideNumber: 7,
     title: 'Prototype Demo',
-    script: `This is not only an idea; the prototype is already built and deployed online. On the frontend I used React and Tailwind CSS, backed by Express.js and PostgreSQL on Neon, hosted on Vercel and Fly.io. You can see the main screens here: login, analytics dashboard, payments tracking, and complaints. Note that the numbers shown here, like ten apartments and ninety-nine percent reliability, are demo data for testing.`,
+    script: `This is not only an idea; the prototype is already built and deployed online. On the frontend I used React and Tailwind CSS, backed by Express.js and PostgreSQL on Neon, hosted on Vercel and Fly.io. You can see the real screens here: login, analytics dashboard, monthly payments tracking, and building charges. Note that the numbers shown here, like ten apartments and ninety-nine percent reliability, are demo data for testing.`,
   },
   innovation: {
     slideNumber: 8,

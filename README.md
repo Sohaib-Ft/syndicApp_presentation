@@ -68,13 +68,13 @@ All presentation copy lives in `src/data/content.js`. Edit strings directly with
 All 10 slide scripts (60–90 words of simple English each) live in `src/data/notes.js`.
 
 ### Replace prototype screenshots
-Drop your real PNG screenshots inside `public/assets/screens/` with these exact filenames:
-- `public/assets/screens/login.png`
-- `public/assets/screens/dashboard.png`
-- `public/assets/screens/payments.png`
-- `public/assets/screens/complaints.png`
+The real screenshots are stored inside `public/assets/screens/`:
+- `public/assets/screens/login.jpg`
+- `public/assets/screens/dashboard.jpg`
+- `public/assets/screens/payments.jpg`
+- `public/assets/screens/charges.png`
 
-Until you add them, clean UI fallback previews are rendered automatically.
+Until you add or replace them, clean UI fallback previews are rendered automatically on error.
 
 ---
 
@@ -82,9 +82,9 @@ Until you add them, clean UI fallback previews are rendered automatically.
 
 Check off each item before presenting in class:
 
-- [ ] **Real app screenshots**: Save `login.png`, `dashboard.png`, `payments.png`, and `complaints.png` in `public/assets/screens/`.
-- [ ] **Live demo URL**: Replace `[INSERT DEMO LINK]` and `[INSERT-APP-URL]` in `src/config.js`.
-- [ ] **Contact info**: Replace `[INSERT EMAIL]` and `[INSERT LINK]` in `src/config.js`.
-- [ ] **Direct competitor names**: Replace `[INSERT REAL NAMES]` in `src/data/content.js` (`competitors` section) and verify the `"To verify"` cells in the comparison table.
+- [x] **Real app screenshots**: Added `login.jpg`, `dashboard.jpg`, `payments.jpg`, and `charges.png` in `public/assets/screens/`.
+- [x] **Live demo URL**: Set `demoUrl`, `appUrlDisplay`, and `website` to `https://syndic-app-alpha.vercel.app/` in `src/config.js`.
+- [x] **Email**: Set `email` to `SyndicApp@gmail.com` in `src/config.js`.
+- [x] **Direct competitor**: Added **Syndic 212** in `src/data/content.js` (`competitors` section).
 - [ ] **SWOT sources**: Replace `[INSERT SOURCE]` in `src/data/content.js` (`swot` → `opportunities`) with real Moroccan sources (e.g., Law 18-00 / 106-12 on co-ownership, digital payment reports).
 - [ ] **Final brand name check**: Confirm whether `BRAND_NAME` in `src/config.js` should be `"SyndicApp"` or `"SyndicPro"` to match your live app login screen.
