@@ -164,10 +164,30 @@ export const CONTENT = {
         tag: 'External +',
         tone: 'sky',
         points: [
-          'Growing digitalization in Morocco [INSERT SOURCE]',
-          'Many residential buildings nationwide',
-          'Co-ownership law pushes better management [INSERT SOURCE]',
-          'Growing online payment adoption [INSERT SOURCE]',
+          {
+            text: 'Growing digitalization in Morocco (Digital Morocco 2030)',
+            sourceLabel: 'MMSP 2024',
+            sourceUrl:
+              'https://www.mmsp.gov.ma/fr/actualites/cliquez-ici-pour-d%C3%A9couvrir-la-strat%C3%A9gie-digital-morocco-2030',
+          },
+          {
+            text: '8.34M urban housing units; 31.7% apartments',
+            sourceLabel: 'HCP RGPH 2024',
+            sourceUrl:
+              'https://www.hcp.ma/Parc-logement-urbain-au-Maroc-selon-les-resultats-du-recensement-general-de-la-population-et-de-l-habitat-de-2024_a4226.html',
+          },
+          {
+            text: 'Co-ownership Law 18-00 (106-12) requires formal syndic management',
+            sourceLabel: 'ANCFCC',
+            sourceUrl:
+              'https://www.ancfcc.gov.ma/media/8849/dahir-n-1-02-298-du-25-rejeb-1423-3-octobre-2002-portant-promulgation-de-la-loi-n-18-00-relative-au-statut-de-la-copropri%C3%A9t%C3%A9-des-immeubles-b%C3%A2tis-tel-qu-il-a-%C3%A9t%C3%A9-modifi%C3%A9-et-compl%C3%A9t%C3%A9.pdf',
+          },
+          {
+            text: '44.8M online card payments (+16% in 2025)',
+            sourceLabel: 'Bank Al-Maghrib',
+            sourceUrl:
+              'https://www.bkam.ma/content/download/852741/9198194/Rapport%20annuel%20DSSMP%202025.pdf',
+          },
         ],
       },
       {

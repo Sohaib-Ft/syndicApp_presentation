@@ -81,24 +81,42 @@ export function SwotCard({
       </div>
 
       <ul className="space-y-2.5">
-        {quadrant.points.map((point, idx) => (
-          <motion.li
-            key={point}
-            initial={reducedMotion ? false : { opacity: 0, x: -10 }}
-            whileInView={isPresenting || reducedMotion ? undefined : { opacity: 1, x: 0 }}
-            animate={isPresenting && !reducedMotion ? { opacity: 1, x: 0 } : undefined}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-              duration: 0.4,
-              delay: delay + 0.15 + idx * 0.08,
-              ease: MOTION_EASE,
-            }}
-            className="flex items-start gap-2.5 text-sm text-white/90"
-          >
-            <span className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${tone.dot}`} />
-            <span>{point}</span>
-          </motion.li>
-        ))}
+        {quadrant.points.map((point, idx) => {
+          const text = typeof point === 'string' ? point : point.text;
+          const sourceLabel = typeof point === 'string' ? null : point.sourceLabel;
+          const sourceUrl = typeof point === 'string' ? null : point.sourceUrl;
+
+          return (
+            <motion.li
+              key={text}
+              initial={reducedMotion ? false : { opacity: 0, x: -10 }}
+              whileInView={isPresenting || reducedMotion ? undefined : { opacity: 1, x: 0 }}
+              animate={isPresenting && !reducedMotion ? { opacity: 1, x: 0 } : undefined}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.4,
+                delay: delay + 0.15 + idx * 0.08,
+                ease: MOTION_EASE,
+              }}
+              className="flex items-start gap-2.5 text-sm text-white/90"
+            >
+              <span className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${tone.dot}`} />
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span>{text}</span>
+                {sourceUrl && sourceLabel && (
+                  <a
+                    href={sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center rounded-md bg-white/10 hover:bg-white/20 border border-white/15 px-1.5 py-0.5 text-[11px] font-medium text-sky-200 transition-colors"
+                  >
+                    {sourceLabel}
+                  </a>
+                )}
+              </div>
+            </motion.li>
+          );
+        })}
       </ul>
     </motion.article>
   );

@@ -86,5 +86,5 @@ Check off each item before presenting in class:
 - [x] **Live demo URL**: Set `demoUrl`, `appUrlDisplay`, and `website` to `https://syndic-app-alpha.vercel.app/` in `src/config.js`.
 - [x] **Email**: Set `email` to `SyndicApp@gmail.com` in `src/config.js`.
 - [x] **Direct competitor**: Added **Syndic 212** in `src/data/content.js` (`competitors` section).
-- [ ] **SWOT sources**: Replace `[INSERT SOURCE]` in `src/data/content.js` (`swot` → `opportunities`) with real Moroccan sources (e.g., Law 18-00 / 106-12 on co-ownership, digital payment reports).
+- [x] **SWOT sources**: Added verified official sources (MMSP Digital Morocco 2030, HCP RGPH 2024, ANCFCC Law 18-00/106-12, Bank Al-Maghrib DSSMP 2025) in `src/data/content.js` (`swot` → `opportunities`).
 - [ ] **Final brand name check**: Confirm whether `BRAND_NAME` in `src/config.js` should be `"SyndicApp"` or `"SyndicPro"` to match your live app login screen.
