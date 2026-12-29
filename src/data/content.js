@@ -12,6 +12,8 @@ export const CONTENT = {
     subtitle: 'A modern platform for managing residential buildings in Morocco.',
     presenterLine: `Presented by ${FOUNDER_INFO.name} - ${FOUNDER_INFO.presentationContext}`,
     founderDetail: `${FOUNDER_INFO.role} • ${FOUNDER_INFO.school}`,
+    supervisedBy: `Supervised by: ${FOUNDER_INFO.supervisor}`,
+    qrCaption: 'Scan to try the prototype',
     primaryCta: 'Start presenting',
     secondaryCta: 'Explore slides',
     scrollHint: 'Scroll to explore or press P to present',
@@ -596,7 +598,7 @@ export const CONTENT = {
 
   conclusion: {
     eyebrow: '10 / Summary & Q&A',
-    title: 'Thank you — Any questions?',
+    title: 'Any questions?',
     summary: [
       {
         label: 'The problem',

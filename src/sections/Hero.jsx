@@ -53,7 +53,7 @@ export function Hero() {
       id="hero"
       theme="dark"
       noClip
-      className="min-h-screen flex items-center pt-28 pb-20"
+      className="min-h-screen flex items-center !pt-20 sm:!pt-24 !pb-8 sm:!pb-10"
     >
       {/* Interactive atmospheric backdrop */}
       <div
@@ -137,7 +137,7 @@ export function Hero() {
             initial={reducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: MOTION_EASE }}
-            className="inline-flex items-center gap-2 rounded-full glass-surface px-4 py-1.5 text-xs font-semibold tracking-wide text-navy-soft mb-8"
+            className="inline-flex items-center gap-2 rounded-full glass-surface px-4 py-1.5 text-xs font-semibold tracking-wide text-navy-soft mb-5 sm:mb-6"
           >
             <span className="w-2 h-2 rounded-full bg-amberBrand-400" />
             <span>{hero.badge}</span>
@@ -148,13 +148,13 @@ export function Hero() {
             initial={reducedMotion ? false : { opacity: 0, scale: 0.72 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, ease: MOTION_EASE }}
-            className="mb-6"
+            className="mb-4 sm:mb-5"
           >
             <motion.div
               animate={reducedMotion ? undefined : { y: [0, -8, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <BrandLogo size={88} />
+              <BrandLogo size={80} />
             </motion.div>
           </motion.div>
 
@@ -194,7 +194,7 @@ export function Hero() {
             initial={reducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.68, ease: MOTION_EASE }}
-            className="mt-6 max-w-2xl text-base sm:text-xl text-navy-soft leading-relaxed"
+            className="mt-4 sm:mt-5 max-w-2xl text-base sm:text-xl text-navy-soft leading-relaxed"
           >
             {hero.subtitle}
           </motion.p>
@@ -204,10 +204,13 @@ export function Hero() {
             initial={reducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.8, ease: MOTION_EASE }}
-            className="mt-6 space-y-1 text-xs sm:text-sm text-navy-muted"
+            className="mt-4 sm:mt-5 space-y-1 text-xs sm:text-sm text-navy-muted"
           >
             <p className="font-semibold text-white/90">{hero.presenterLine}</p>
             <p>{hero.founderDetail}</p>
+            <p className="pt-0.5 text-sm sm:text-base font-medium text-navy-soft">
+              {hero.supervisedBy}
+            </p>
           </motion.div>
 
           {/* CTAs */}
@@ -215,13 +218,13 @@ export function Hero() {
             initial={reducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.9, ease: MOTION_EASE }}
-            className="mt-9 flex flex-wrap items-center justify-center gap-4"
+            className="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-4"
           >
             {!isPresenting && (
               <Button
                 variant="amber"
                 onClick={() => enterPresenterMode(0)}
-                className="px-6 py-3.5 text-base"
+                className="px-6 py-3 text-base"
               >
                 <Play className="w-4 h-4 fill-current" />
                 {hero.primaryCta}
@@ -229,7 +232,7 @@ export function Hero() {
             )}
 
             {!isPresenting && (
-              <Button variant="glass" onClick={scrollToNext} className="px-6 py-3.5 text-base">
+              <Button variant="glass" onClick={scrollToNext} className="px-6 py-3 text-base">
                 {hero.secondaryCta}
                 <ArrowDown className="w-4 h-4" />
               </Button>
@@ -244,13 +247,32 @@ export function Hero() {
               aria-label="Scroll to next section"
               animate={reducedMotion ? undefined : { y: [0, 7, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-              className="mt-14 inline-flex flex-col items-center gap-1.5 text-xs text-navy-muted hover:text-amberBrand-400 transition-colors"
+              className="mt-6 sm:mt-8 inline-flex flex-col items-center gap-1 text-xs text-navy-muted hover:text-amberBrand-400 transition-colors"
             >
               <span>{hero.scrollHint}</span>
               <ChevronDown className="w-5 h-5" />
             </motion.button>
           )}
         </div>
+
+        {/* Prototype QR Code Card (bottom-right on large screens, below content on mobile) */}
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.95, ease: MOTION_EASE }}
+          className="relative z-10 mt-6 mx-auto w-fit lg:mt-0 lg:absolute lg:bottom-0 lg:right-0"
+        >
+          <div className="bg-white rounded-2xl p-3 shadow-glass-card border border-white/80 flex flex-col items-center">
+            <img
+              src="/qrcode.png"
+              alt="QR code for SyndicApp prototype"
+              className="w-[164px] h-[164px] xl:w-[180px] xl:h-[180px] object-contain block"
+            />
+            <p className="mt-1.5 text-xs font-semibold text-ink-primary text-center">
+              {hero.qrCaption}
+            </p>
+          </div>
+        </motion.div>
       </div>
     </SectionWrapper>
   );

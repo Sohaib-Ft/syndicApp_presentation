@@ -96,7 +96,7 @@ export function Navbar({ activeSection }) {
                       e.preventDefault();
                       handleNavClick(sec.id);
                     }}
-                    className={`link-underline px-2.5 py-1.5 rounded-lg transition-colors ${
+                    className={`link-underline px-1.5 xl:px-2.5 py-1.5 rounded-lg transition-colors ${
                       isActive
                         ? isLightSection
                           ? 'text-navy-800 font-semibold'

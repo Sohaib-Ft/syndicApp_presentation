@@ -56,6 +56,7 @@ export function MarketingMix() {
 
   return (
     <SectionWrapper id="marketing-mix" theme="light">
+      <div id="marketing" className="scroll-mt-24">
       <Reveal className="text-center max-w-3xl mx-auto mb-10">
         <span className="text-xs font-bold uppercase tracking-widest text-amberBrand-600">
           {marketingMix.eyebrow}
@@ -243,6 +244,7 @@ export function MarketingMix() {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </SectionWrapper>
   );
 }

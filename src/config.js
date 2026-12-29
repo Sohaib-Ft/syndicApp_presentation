@@ -10,6 +10,7 @@ export const FOUNDER_INFO = {
   name: 'Sohaib Fettah and Yassine Rhamady',
   role: 'Full Stack Developers',
   school: 'EMSI Moulay Youssef',
+  supervisor: 'Fatine Ouhtita',
   presentationContext: 'English class project - December 2026',
 };
 
@@ -21,11 +22,12 @@ export const LINKS = {
 };
 
 /**
- * Ordered list of the 10 presentation slides / page sections.
+ * Ordered list of the presentation slides / page sections.
  * Used by the Navbar, PresenterMode, and active-section tracker.
  */
 export const SECTIONS = [
   { id: 'hero', label: 'Home', theme: 'dark' },
+  { id: 'sommaire', label: 'Contents', theme: 'light' },
   { id: 'problem-solution', label: 'Problem', theme: 'light' },
   { id: 'logo-slogan', label: 'Brand', theme: 'dark' },
   { id: 'swot', label: 'SWOT', theme: 'dark' },
@@ -35,6 +37,7 @@ export const SECTIONS = [
   { id: 'innovation', label: 'Innovation', theme: 'dark' },
   { id: 'recommendation', label: 'Roadmap', theme: 'light' },
   { id: 'conclusion', label: 'Q&A', theme: 'dark' },
+  { id: 'closing', label: 'End', theme: 'dark' },
 ];
 
 export const MOTION_EASE = [0.22, 1, 0.36, 1];

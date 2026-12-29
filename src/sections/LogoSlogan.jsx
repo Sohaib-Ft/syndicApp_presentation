@@ -59,6 +59,7 @@ export function LogoSlogan() {
 
   return (
     <SectionWrapper id="logo-slogan" theme="dark">
+      <div id="logo" className="scroll-mt-24">
       <Reveal className="text-center max-w-3xl mx-auto mb-12">
         <span className="text-xs font-bold uppercase tracking-widest text-amberBrand-400">
           {logoSlogan.eyebrow}
@@ -158,6 +159,7 @@ export function LogoSlogan() {
           ))}
         </div>
       </Reveal>
+      </div>
     </SectionWrapper>
   );
 }

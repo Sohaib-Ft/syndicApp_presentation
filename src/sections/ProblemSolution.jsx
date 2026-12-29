@@ -80,6 +80,7 @@ export function ProblemSolution() {
 
   return (
     <SectionWrapper id="problem-solution" theme="light">
+      <div id="intro" className="scroll-mt-24">
       <div className="max-w-3xl mb-12">
         <Reveal>
           <span className="text-xs font-bold uppercase tracking-widest text-amberBrand-600">
@@ -191,6 +192,7 @@ export function ProblemSolution() {
             })}
           </div>
         </div>
+      </div>
       </div>
     </SectionWrapper>
   );

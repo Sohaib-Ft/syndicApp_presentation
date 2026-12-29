@@ -9,6 +9,7 @@ import { BRAND_NAME, SECTIONS, SLOGAN } from './config';
 import { useActiveSection } from './hooks/useActiveSection';
 import { useLenis } from './hooks/useLenis';
 import { useReducedMotion } from './hooks/useReducedMotion';
+import { ClosingSlide } from './sections/ClosingSlide';
 import { Conclusion } from './sections/Conclusion';
 import { Competitors } from './sections/Competitors';
 import { Hero } from './sections/Hero';
@@ -18,10 +19,12 @@ import { MarketingMix } from './sections/MarketingMix';
 import { ProblemSolution } from './sections/ProblemSolution';
 import { Prototype } from './sections/Prototype';
 import { Recommendation } from './sections/Recommendation';
+import { Sommaire } from './sections/Sommaire';
 import { Swot } from './sections/Swot';
 
 const SECTION_COMPONENTS = {
   hero: Hero,
+  sommaire: Sommaire,
   'problem-solution': ProblemSolution,
   'logo-slogan': LogoSlogan,
   swot: Swot,
@@ -31,6 +34,7 @@ const SECTION_COMPONENTS = {
   innovation: Innovation,
   recommendation: Recommendation,
   conclusion: Conclusion,
+  closing: ClosingSlide,
 };
 
 export default function App() {
@@ -132,6 +136,7 @@ export default function App() {
         ) : (
           <main id="main-content">
             <Hero />
+            <Sommaire />
             <ProblemSolution />
             <LogoSlogan />
             <Swot />
@@ -141,6 +146,7 @@ export default function App() {
             <Innovation />
             <Recommendation />
             <Conclusion />
+            <ClosingSlide />
           </main>
         )}
       </PresentationContext.Provider>

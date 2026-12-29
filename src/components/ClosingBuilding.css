@@ -1,0 +1,433 @@
+/* ==========================================================================
+   ClosingBuilding — 5-story + ground floor automated closing finale
+   Only animates transform and opacity for smooth 60fps performance
+   ========================================================================== */
+
+.cb-stage {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  opacity: 0;
+  transform: translate3d(0, 42px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.cb-stage--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+/* ---------- Building Silhouette ---------- */
+.cb-building {
+  position: relative;
+  width: min(86vw, 370px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cb-building--slam {
+  animation: cbBuildingShake 0.32s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* ---------- Flat Roof ---------- */
+.cb-roof {
+  width: 103%;
+  height: 16px;
+  border-radius: 8px 8px 2px 2px;
+  background: linear-gradient(135deg, #1e3a6e 0%, #0b1b33 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 3px solid #fbbf24;
+  box-shadow: 0 8px 20px -6px rgba(5, 12, 26, 0.65);
+  z-index: 4;
+}
+
+/* ---------- Main Tower Facade (5 Floors + Ground Lobby) ---------- */
+.cb-facade {
+  position: relative;
+  width: 96%;
+  background: linear-gradient(180deg, #1e3a6e 0%, #11264b 55%, #0b1b33 100%);
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 24px 54px -12px rgba(5, 12, 26, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  padding: 10px 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1vh, 10px);
+  z-index: 3;
+}
+
+/* ---------- Individual Floor Row ---------- */
+.cb-floor {
+  position: relative;
+  height: clamp(34px, 5.8vh, 52px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  gap: clamp(8px, 2vw, 14px);
+  padding: 0 4px;
+}
+
+/* Subtle horizontal floor slab divider */
+.cb-floor::after {
+  content: '';
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  bottom: calc(-1 * clamp(3px, 0.5vh, 5px));
+  height: 1px;
+  background: rgba(165, 196, 235, 0.14);
+}
+
+/* ---------- Window Cell & Warm Halo ---------- */
+.cb-window-wrap {
+  position: relative;
+  height: 78%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cb-window {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  background: #091529;
+  border: 2px solid #2b4f86;
+  overflow: visible;
+}
+
+/* Dark interior mullions */
+.cb-window-mullion {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cb-window-mullion::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: rgba(11, 27, 51, 0.65);
+}
+
+/* Warm lit pane + outer halo (animated via opacity only) */
+.cb-window-lit {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: linear-gradient(155deg, #fef08a 0%, #fbbf24 55%, #f97316 100%);
+  opacity: 1;
+  transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.cb-window-halo {
+  position: absolute;
+  inset: -5px;
+  border-radius: 8px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(251, 191, 36, 0.45) 0%,
+    rgba(249, 115, 22, 0.16) 60%,
+    transparent 100%
+  );
+  opacity: 1;
+  transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cb-window--off .cb-window-lit,
+.cb-window--off .cb-window-halo {
+  opacity: 0;
+}
+
+/* ---------- Architectural Balcony Railings ---------- */
+.cb-balcony {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  bottom: -4px;
+  height: 11px;
+  border-radius: 2px 2px 4px 4px;
+  border: 1.5px solid #7fa3d1;
+  border-top: 2px solid #cbd5e1;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 5px,
+    rgba(165, 196, 235, 0.45) 5px,
+    rgba(165, 196, 235, 0.45) 6.5px
+  );
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* ---------- Ground Floor Lobby & Sign ---------- */
+.cb-ground {
+  position: relative;
+  margin-top: 4px;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-top: 2px solid rgba(251, 191, 36, 0.35);
+}
+
+.cb-sign {
+  padding: 3px 14px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+  color: #0b1b33;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.45);
+  margin-bottom: 8px;
+  z-index: 4;
+}
+
+/* Double-leaf entrance doorway */
+.cb-entrance {
+  position: relative;
+  width: clamp(92px, 28vw, 116px);
+  height: clamp(62px, 10vh, 84px);
+  padding: 5px 5px 0;
+  border-radius: 10px 10px 0 0;
+  background: #0b1b33;
+  border: 2px solid #7fa3d1;
+  border-bottom: none;
+  perspective: 900px;
+}
+
+.cb-lobby {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px 6px 0 0;
+  background: #071122;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+.cb-lobby-light {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px 6px 0 0;
+  background: radial-gradient(
+    circle at 50% 40%,
+    #fef3c7 0%,
+    #fbbf24 60%,
+    #f97316 100%
+  );
+  opacity: 1;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.cb-lobby-light--dim {
+  opacity: 0.1;
+}
+
+/* Double Door Leaves */
+.cb-leaf {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #1e3a6e 0%, #102444 100%);
+  border: 1.5px solid #93c5fd;
+  border-bottom: none;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cb-leaf--left {
+  border-radius: 5px 0 0 0;
+  transform-origin: left center;
+  transform: rotateY(-105deg);
+}
+
+.cb-leaf--right {
+  border-radius: 0 5px 0 0;
+  transform-origin: right center;
+  transform: rotateY(105deg);
+}
+
+.cb-leaf--left.cb-leaf--closing {
+  transform: rotateY(0deg);
+  transition: transform 1.4s cubic-bezier(0.55, 0.05, 0.85, 0.15);
+}
+
+.cb-leaf--right.cb-leaf--closing {
+  transform: rotateY(0deg);
+  transition: transform 1.4s cubic-bezier(0.55, 0.05, 0.85, 0.15);
+}
+
+.cb-leaf--closed {
+  transform: rotateY(0deg);
+}
+
+/* Glass inset on each door leaf */
+.cb-leaf-glass {
+  position: absolute;
+  inset: 7px 6px 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cb-leaf-handle {
+  position: absolute;
+  top: 54%;
+  width: 3px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #fbbf24;
+  transform: translateY(-50%);
+}
+
+.cb-leaf--left .cb-leaf-handle {
+  right: 4px;
+}
+
+.cb-leaf--right .cb-leaf-handle {
+  left: 4px;
+}
+
+/* ---------- Foundation Step & Ground Light Beam ---------- */
+.cb-ground-base {
+  position: relative;
+  width: 106%;
+  height: 12px;
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+}
+
+.cb-step {
+  width: 100%;
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.cb-beam {
+  position: absolute;
+  top: 6px;
+  width: 132px;
+  height: 34px;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(254, 240, 138, 0.8) 0%,
+    rgba(251, 191, 36, 0.35) 55%,
+    transparent 100%
+  );
+  transform-origin: top center;
+  transform: scaleX(1) scaleY(1);
+  opacity: 0.9;
+  transition:
+    transform 1.35s cubic-bezier(0.55, 0.05, 0.85, 0.15),
+    opacity 1.25s cubic-bezier(0.55, 0.05, 0.85, 0.15);
+  pointer-events: none;
+}
+
+.cb-beam--dim {
+  opacity: 0.35;
+}
+
+.cb-beam--closed {
+  transform: scaleX(0.06) scaleY(0.15);
+  opacity: 0;
+}
+
+/* ---------- Final Message Below Building ---------- */
+.cb-message {
+  margin-top: clamp(12px, 2vh, 22px);
+  text-align: center;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cb-message--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.cb-message-title {
+  font-size: clamp(1.65rem, 3.6vw, 2.65rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cb-message-sub {
+  margin-top: 0.25rem;
+  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+/* ---------- Keyframes (transform only) ---------- */
+@keyframes cbBuildingShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(-4px, 2px, 0) rotate(-0.55deg);
+  }
+  50% {
+    transform: translate3d(4px, -1px, 0) rotate(0.55deg);
+  }
+  75% {
+    transform: translate3d(-2px, 1px, 0) rotate(-0.25deg);
+  }
+}
+
+/* ---------- Reduced Motion Safety ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cb-stage,
+  .cb-window-lit,
+  .cb-window-halo,
+  .cb-lobby-light,
+  .cb-leaf,
+  .cb-beam,
+  .cb-message {
+    transition: none !important;
+  }
+
+  .cb-building--slam {
+    animation: none !important;
+  }
+}
