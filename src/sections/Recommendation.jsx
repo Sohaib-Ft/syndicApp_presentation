@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
-import { ShieldAlert } from 'lucide-react';
 import { usePresentation } from '../components/PresentationContext';
 import { Reveal } from '../components/Reveal';
 import { SectionWrapper } from '../components/SectionWrapper';
@@ -15,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Section 9: Recommendation (Light)
- * Scroll-drawn SVG vertical timeline starting December 2026 + 3 risk-mitigation cards.
+ * Scroll-drawn SVG vertical timeline for the 2027 roadmap.
  */
 export function Recommendation() {
   const { recommendation } = CONTENT;
@@ -63,7 +62,7 @@ export function Recommendation() {
       </Reveal>
 
       {/* Vertical SVG-backed Timeline */}
-      <div ref={timelineRef} className="relative max-w-3xl mx-auto mb-14">
+      <div ref={timelineRef} className="relative max-w-3xl mx-auto">
         {/* Background track */}
         <div
           aria-hidden="true"
@@ -111,31 +110,6 @@ export function Recommendation() {
         <div>
           {recommendation.steps.map((step, idx) => (
             <TimelineStep key={step.number} step={step} index={idx} />
-          ))}
-        </div>
-      </div>
-
-      {/* Risks & Mitigations */}
-      <div>
-        <Reveal className="flex items-center justify-center gap-2 mb-6">
-          <ShieldAlert className="w-5 h-5 text-navy-800" />
-          <h3 className="text-xl font-bold text-ink-primary">
-            {recommendation.risksTitle}
-          </h3>
-        </Reveal>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {recommendation.risks.map((item, idx) => (
-            <Reveal key={item.id} delay={idx * 0.08}>
-              <div className="light-card-surface rounded-2xl p-5 h-full">
-                <p className="text-xs font-bold uppercase tracking-wider text-rose-700 mb-1">
-                  Risk: {item.risk}
-                </p>
-                <p className="text-sm font-medium text-ink-primary leading-relaxed">
-                  {item.mitigation}
-                </p>
-              </div>
-            </Reveal>
           ))}
         </div>
       </div>

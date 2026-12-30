@@ -48,12 +48,12 @@ export const SPEAKER_NOTES = {
   innovation: {
     slideNumber: 9,
     title: 'Innovation',
-    script: `What makes ${BRAND_NAME} innovative for our local market? First, it is built specifically for Morocco, with local payment methods like CMI in mind. Second, it uses a multi-tenant architecture so many buildings run safely on one system. Third, it replaces scattered tools with one unified workflow. Finally, our planned automation roadmap will add automatic payment reminders, SMS alerts, and helpful AI summaries in the future.`,
+    script: `What makes ${BRAND_NAME} innovative for our local market? First, it is built specifically for Morocco, with local payment methods like CMI in mind. Second, it uses a multi-tenant architecture so many buildings run safely on one system. Third, it replaces scattered tools with one unified workflow instead of paper, Excel, and WhatsApp.`,
   },
   recommendation: {
     slideNumber: 10,
-    title: 'Roadmap and Risks',
-    script: `Starting now in December twenty twenty-six, here is my five-step action plan. Step one is running free pilot tests with a few buildings to gather real feedback. Step two is integrating CMI or PayDunya for online payments. Step three is improving the interface. Step four is launching paid plans and local partnerships. Step five is building a mobile app and SMS alerts. To reduce risks, we offer a free trial and personal support.`,
+    title: 'Roadmap for 2027',
+    script: `Here is our five-step roadmap for twenty twenty-seven. Step one is running free pilot tests with a few buildings to gather real feedback. Step two is integrating CMI or PayDunya for online payments. Step three is improving the interface. Step four is launching paid plans and local partnerships. Step five is building a mobile app and SMS alerts.`,
   },
   conclusion: {
     slideNumber: 11,

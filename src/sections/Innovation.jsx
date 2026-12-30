@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Bot, Layers, MapPin, Sparkles } from 'lucide-react';
+import { Layers, MapPin, Sparkles } from 'lucide-react';
 import { Reveal } from '../components/Reveal';
 import { SectionWrapper } from '../components/SectionWrapper';
 import { CONTENT } from '../data/content';
@@ -10,7 +10,6 @@ const INNOVATION_ICONS = {
   mapPin: MapPin,
   layers: Layers,
   sparkles: Sparkles,
-  bot: Bot,
 };
 
 function InnovationCard({ card, index }) {
@@ -84,7 +83,7 @@ function InnovationCard({ card, index }) {
 
 /**
  * Section 8: Innovation (Dark)
- * 4 floating glass cards with cursor-tracking radial gradients.
+ * 3 floating glass cards with cursor-tracking radial gradients.
  */
 export function Innovation() {
   const { innovation } = CONTENT;
@@ -101,7 +100,7 @@ export function Innovation() {
         <p className="mt-3 text-base text-navy-soft">{innovation.subtitle}</p>
       </Reveal>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
         {innovation.cards.map((card, idx) => (
           <InnovationCard key={card.id} card={card} index={idx} />
         ))}

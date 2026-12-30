@@ -529,20 +529,12 @@ export const CONTENT = {
           'Replaces paper notebooks, Excel sheets, and scattered WhatsApp groups in one place.',
         badge: 'Unified',
       },
-      {
-        id: 'automation',
-        icon: 'bot',
-        title: 'Automation roadmap',
-        description:
-          'Automatic fee reminders, SMS alerts, and future AI assistance for summaries.',
-        badge: 'Planned',
-      },
     ],
   },
 
   recommendation: {
     eyebrow: '09 / Action Plan',
-    title: 'Roadmap from December 2026',
+    title: 'Roadmap for 2027',
     subtitle: 'Five realistic steps to go from prototype to paying customers.',
     steps: [
       {
@@ -574,24 +566,6 @@ export const CONTENT = {
         title: 'Mobile app & SMS alerts',
         description: 'Release mobile notifications and automated payment reminders.',
         timeframe: 'Expansion',
-      },
-    ],
-    risksTitle: 'Risks and how we reduce them',
-    risks: [
-      {
-        id: 'resistance',
-        risk: 'Resistance to change',
-        mitigation: 'Offer a 14-day free trial plus hands-on onboarding support.',
-      },
-      {
-        id: 'resources',
-        risk: 'Limited solo resources',
-        mitigation: 'Prioritize essential features first and avoid unnecessary scope.',
-      },
-      {
-        id: 'competitors',
-        risk: 'New competitors',
-        mitigation: 'Stay close to Moroccan customers and ship improvements fast.',
       },
     ],
   },
